@@ -1,0 +1,7 @@
+{
+  "workerName": "tmt-ocr-tool",
+  "compatibilityDate": "2026-12-08",
+  "assetsDirectory": "./dist",
+  "workersDev": true,
+  "previewUrls": false
+}
