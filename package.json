@@ -1,12 +1,12 @@
 {
   "name": "tmt-ocr-tool",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "npm run config && node scripts/build.mjs",
     "test": "node --test tests/*.test.mjs",
-    "check": "node --check web/docx.mjs && node --check web/pro.mjs && node --check web/core.mjs && node --check web/app.mjs && node --check web/ocr.mjs && node --check web/store.mjs && node --check scripts/build.mjs && node scripts/generate-config.mjs --check && npm test",
+    "check": "node --check web/accuracy.mjs && node --check web/paddle.mjs && node --check scripts/build-paddle.mjs && node --check scripts/paddle-entry.mjs && node --check web/docx.mjs && node --check web/pro.mjs && node --check web/core.mjs && node --check web/app.mjs && node --check web/ocr.mjs && node --check web/store.mjs && node --check scripts/build.mjs && node scripts/generate-config.mjs --check && npm test",
     "config": "node scripts/generate-config.mjs",
     "deploy": "wrangler deploy"
   },
@@ -23,5 +23,9 @@
   },
   "devDependencies": {
     "wrangler": "^4.50.0"
+  },
+  "optionalDependencies": {
+    "@paddleocr/paddleocr-js": "0.4.2",
+    "vite": "6.4.1"
   }
 }

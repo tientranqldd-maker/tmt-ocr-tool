@@ -1,3 +1,4 @@
+import { buildPaddle } from './build-paddle.mjs';
 import { cp, mkdir, readdir, rm, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 const dist='dist'; await rm(dist,{recursive:true,force:true}); await cp('web',dist,{recursive:true});
@@ -14,6 +15,7 @@ await copy('jsqr/dist/jsQR.js','qr/jsQR.js');
 for(const [pkg,dest] of [['pdfjs-dist','pdf'],['tesseract.js','ocr'],['tesseract.js-core','ocr/core'],['jsqr','qr'],['@tesseract.js-data/vie','ocr/lang/vie'],['@tesseract.js-data/eng','ocr/lang/eng']]){
  const files=await readdir('node_modules/'+pkg); for(const file of files.filter(n=>/^(license|notice|copying)(\.|$)/i.test(n))) await copy(pkg+'/'+file,dest+'/'+file);
 }
+await buildPaddle(dist);
 // Cloudflare Workers Static Assets: validate the free-tier asset limits before deploy.
 let count=0, largest=0;
 async function validateAssets(dir){

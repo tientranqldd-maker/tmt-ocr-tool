@@ -1,4 +1,4 @@
-# TMT OCR TOOL PRO — V2.0.0
+# TMT OCR TOOL PRO — V3.0.0
 
 Công cụ OCR tiếng Việt xử lý tại trình duyệt: PDF văn bản, PDF scan chữ in, ảnh PNG/JPEG/WebP. Không gửi nội dung tài liệu lên API, không cần D1, Apps Script hay dịch vụ AI trả phí. Tài liệu và kết quả chỉ ở bộ nhớ của trình duyệt; có tùy chọn lưu kết quả trong IndexedDB và nút xóa cache. Không dùng thiết bị dùng chung nếu chứa hồ sơ hạn chế truy cập. Không đưa hồ sơ thật lên GitHub.
 
@@ -31,3 +31,9 @@ Xem STATUS.md để phân biệt code đã có và phần chưa nghiệm thu.
 - Chọn trang, xoay, thu phóng, OCR lại riêng trang; lần lỗi giữ kết quả cũ. Hiệu chỉnh thủ công và bấm Lưu bản hiệu chỉnh; JSON giữ text gốc và editedText riêng; TXT/Word/sao chép dùng văn bản hiệu chỉnh đã lưu. Tìm nội dung trên mọi tài liệu đã đọc. Cache được tách theo phiên bản để tránh dùng kết quả chất lượng cũ.
 - Word `.docx` là văn bản có phân trang, Times New Roman, có đánh dấu trang chưa đọc; không phải bản sao bố cục PDF. TSV dựng hàng và khoảng cách cột theo tọa độ, không khẳng định là bảng biểu chính xác; các ô có dạng công thức được thêm dấu nháy an toàn khi mở bảng tính.
 - Không thêm hạ tầng, thư viện hoặc dịch vụ trả phí. Kiểm tra chất lượng nghiệp vụ bằng tài liệu được phép xử lý; xem STATUS.md về giới hạn đã xác minh.
+
+## V3.0.0 — nhận dạng và kiểm tra chất lượng
+- Chế độ PRO mặc định vẫn sử dụng PDF.js/Tesseract; chọn PaddleOCR AI hoặc Đối chiếu nhiều bộ đọc khi cần. PaddleOCR dùng PP-OCRv6 Small (SDK tùy chọn), WASM CPU. Build có thể bỏ qua Paddle nếu không tải/đóng gói được tài nguyên; ứng dụng ghi trạng thái unavailable, dùng Tesseract dự phòng. Không thay đổi build/deploy command hiện có.
+- Build tải mô hình ONNX công khai và đóng gói tài nguyên cùng origin, kiểm tra mỗi file không quá 25 MiB. Không tải tài liệu người dùng lên máy chủ. Xem trạng thái PaddleOCR ngay dưới bộ chọn cấu hình và log từng trang để xác nhận phương thức thực tế.
+- Chỉnh nghiêng tự động chỉ áp dụng khi ước lượng có đủ căn cứ. Mở Đối chiếu bộ đọc và đo độ chính xác, xem và chọn kết quả nguồn khác, nhập văn bản chuẩn đã kiểm tra từ bản gốc, đo CER/WER rồi xuất báo cáo số liệu JSON. CER/WER chuẩn hóa NFC và khoảng trắng, giữ dấu, chữ hoa/thường và chuỗi số; điểm confidence và mức khác biệt giữa bộ đọc không phải độ chính xác thật. Văn bản chuẩn chỉ ở textarea của trang hiện hành, không xuất ra báo cáo đo hoặc log.
+- Tái sử dụng phiên OCR khi đọc liên tiếp, giải phóng sau 90 giây idle. Log có thời gian từng pha, phương thức thực tế và lỗi nguồn bổ sung. Chưa nghiệm thu runtime PaddleOCR, chưa có benchmark tài liệu thật V3; xem STATUS.md. Chưa có cấu trúc bảng/Excel theo ô, searchable PDF, GPU, hay xác minh chữ viết tay.
